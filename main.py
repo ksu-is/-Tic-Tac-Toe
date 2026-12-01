@@ -31,6 +31,8 @@ def check_winner(board):
     return False
 
 def play_game():
+    player_x_score = 0
+    player_o_score = 0
     board = ["1", "2", "3",
              "4", "5", "6",
              "7", "8", "9"]
@@ -43,6 +45,9 @@ def play_game():
     print("Choose a number from 1 to 9 to place your mark.")
 
     while not game_over:
+        print("Scoreboard:")
+        print("Player X:", player_x_score)
+        print("Player O:", player_o_score)
         display_board(board)
 
         print("Player", current_player + "'s turn")
@@ -68,6 +73,16 @@ def play_game():
         if check_winner(board):
             display_board(board)
             print("Player", current_player, "wins!")
+            game_over = True
+                if check_winner(board):
+            display_board(board)
+            print("Player", current_player, "wins!")
+
+            if current_player == "X":
+                player_x_score += 1
+            else:
+                player_o_score += 1
+
             game_over = True
 
         # Check for a tie
